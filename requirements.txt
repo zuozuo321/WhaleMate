@@ -1,0 +1,5 @@
+PySide6-Essentials==6.10.3
+pillow==13.0.0
+openai==2.54.0
+pywin32-ctypes==0.2.3
+PySide6-Addons==6.10.3

@@ -1,0 +1,125 @@
+[
+  {
+    "id": "0",
+    "filename": "0.gif",
+    "emotion": "开心",
+    "keywords": [
+      "开心",
+      "高兴",
+      "好耶"
+    ],
+    "description": "蓝鲸 · 开心",
+    "weight": 1,
+    "enabled": true
+  },
+  {
+    "id": "1",
+    "filename": "1.png",
+    "emotion": "疑惑",
+    "keywords": [
+      "什么",
+      "为什么",
+      "疑惑"
+    ],
+    "description": "蓝鲸 · 疑惑",
+    "weight": 1,
+    "enabled": true
+  },
+  {
+    "id": "2",
+    "filename": "2.png",
+    "emotion": "疲惫",
+    "keywords": [
+      "累",
+      "困",
+      "晚安"
+    ],
+    "description": "蓝鲸 · 疲惫",
+    "weight": 1,
+    "enabled": true
+  },
+  {
+    "id": "3",
+    "filename": "3.png",
+    "emotion": "惊讶",
+    "keywords": [
+      "哇",
+      "惊讶"
+    ],
+    "description": "蓝鲸 · 惊讶",
+    "weight": 1,
+    "enabled": true
+  },
+  {
+    "id": "4",
+    "filename": "4.gif",
+    "emotion": "安慰",
+    "keywords": [
+      "难过",
+      "伤心",
+      "烦"
+    ],
+    "description": "蓝鲸 · 安慰",
+    "weight": 1,
+    "enabled": true
+  },
+  {
+    "id": "5",
+    "filename": "5.gif",
+    "emotion": "期待",
+    "keywords": [
+      "明天",
+      "期待"
+    ],
+    "description": "蓝鲸 · 期待",
+    "weight": 1,
+    "enabled": true
+  },
+  {
+    "id": "6",
+    "filename": "6.png",
+    "emotion": "得意",
+    "keywords": [
+      "成功",
+      "终于"
+    ],
+    "description": "蓝鲸 · 得意",
+    "weight": 1,
+    "enabled": true
+  },
+  {
+    "id": "7",
+    "filename": "7.png",
+    "emotion": "无语",
+    "keywords": [
+      "无语"
+    ],
+    "description": "蓝鲸 · 无语",
+    "weight": 1,
+    "enabled": true
+  },
+  {
+    "id": "8",
+    "filename": "8.png",
+    "emotion": "委屈",
+    "keywords": [
+      "唉",
+      "委屈"
+    ],
+    "description": "蓝鲸 · 委屈",
+    "weight": 1,
+    "enabled": true
+  },
+  {
+    "id": "9",
+    "filename": "9.png",
+    "emotion": "平静",
+    "keywords": [
+      "你好",
+      "早安"
+    ],
+    "description": "蓝鲸 · 平静",
+    "weight": 1,
+    "enabled": true
+  }
+]
