@@ -38,7 +38,7 @@ class Audio(QObject):
         self.w = w
         self.s = w.store
         rows = self.s.rows("SELECT body FROM audio_settings")
-        self.cfg = defaults() | (json.loads(rows[0]["body"]) if rows else {})
+        self.cfg = defaults(json.loads(rows[0]["body"]) if rows else {})
         self.base = Path(self.s.path).parent / "media"
         self.base.mkdir(exist_ok=True)
         self.jobs = {}

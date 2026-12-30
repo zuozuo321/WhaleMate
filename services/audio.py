@@ -57,7 +57,36 @@ def model_base(executable: Path, frozen: bool) -> Path:
     return folder.parent.parent if folder.parent.name.casefold() == "dist" else folder
 
 
-def defaults():
+def portable_defaults(folder, saved):
+    """离线包随程序移动。旧包自带路径更新，用户自选参考保留。"""
+    root = folder / "Audio"
+    exe = root / "runtime/python.exe"
+    if not exe.is_file():
+        return saved
+    cfg = saved.copy()
+    old = Path(cfg.get("root", str(root)))
+    if not cfg.get("target") or Path(cfg["target"]) == old / "gsv/ref.wav":
+        cfg["target"] = str(root / "gsv/ref.wav")
+    if "ref" not in saved or Path(cfg.get("ref", "")) == old / "gsv/ref.wav":
+        cfg.update(ref=str(root / "gsv/ref.wav"), prompt="目前模型已开源在魔搭社区，大家可以前往下载。")
+    cfg.update(root=str(root), python=str(exe), gsv_dir=str(root / "gsv"))
+    cfg.setdefault("gsv", not cfg.get("fast_voice") and not cfg.get("ref"))
+    return cfg
+
+
+def defaults(saved=None):
+    initial = _standard_defaults()
+    if not saved and getattr(sys, "frozen", False):
+        folder = Path(sys.executable).resolve().parent
+        if (folder / "Audio/runtime/python.exe").is_file():
+            initial.pop("ref")
+            initial["gsv"] = True
+    if saved:
+        initial.update(saved)
+    return portable_defaults(Path(sys.executable).resolve().parent, initial) if getattr(sys, "frozen", False) else initial
+
+
+def _standard_defaults():
     return dict(
         root=os.getenv("WHALEMATE_AUDIO_ROOT", "D:/Xiaoqi"),
         python=str(
@@ -80,6 +109,9 @@ def defaults():
 
 def paths(cfg):
     r = Path(cfg["root"])
+    runtime = r / "runtime/python.exe"
+    if runtime.is_file():
+        return dict(asr=Path(cfg["python"]), tts=runtime, split=runtime, sing=runtime)
     return dict(
         asr=Path(cfg["python"]),
         tts=r / "cosyvoice_env/python.exe",
@@ -195,11 +227,14 @@ class Engine:
                     sing="torch,librosa,transformers",
                 )[k]
                 base = Path(self.cfg["root"]) / "third_party/CosyVoice"
+                extra = [str(base), str(base / "third_party/Matcha-TTS")]
+                if k == "tts" and (exe.parent / "python311._pth").is_file():
+                    extra.insert(0, str(Path(self.cfg["root"]) / "gsv/overlay"))
                 try:
                     self.run(
                         exe,
                         "-c",
-                        f"import sys;sys.path[:0]=[{str(base)!r},{str(base / 'third_party/Matcha-TTS')!r}];import {mod}",
+                        f"import sys;sys.path[:0]={extra!r};import {mod}",
                     )
                     result = "文件已找到 · 依赖可导入，推理需实际试用"
                 except (ValueError, OSError):
@@ -229,6 +264,8 @@ class Engine:
             if k == "sys"
             else [paths(self.cfg)[k], SCRIPTS / "infer.py"]
         )
+        if k != "sys" and (cmd[0].parent / "python311._pth").is_file():
+            cmd[1:1] = ["-B", "-X", "utf8"]
         key = (str(cmd[0]), str(self.cfg["root"]), kw.get("gsv_dir", ""))
         locked = False
         try:

@@ -26,11 +26,19 @@ def main():
     if getattr(sys,"frozen",False):
         import ctypes
         ctypes.windll.kernel32.SetDllDirectoryW(None)
+        from pathlib import Path
+        import os
+        tools = Path(sys.executable).resolve().parent / "Audio/bin"
+        if (tools / "ffmpeg.exe").is_file():
+            os.environ["PATH"] = str(tools) + os.pathsep + os.environ.get("PATH", "")
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
     app.setFont(QFont("Microsoft YaHei UI", 10))
     app.setWindowIcon(QIcon(str(ROOT / "assets/whale.ico")))
     app.setStyleSheet((ROOT / "ui/theme.qss").read_text(encoding="utf8"))
+    if "--offline-check" in sys.argv:
+        from app.offline_check import verify_offline
+        sys.exit(verify_offline())
     if "--audio-check" in sys.argv:
         from app.audio_verify import verify_audio
         sys.exit(verify_audio(app))

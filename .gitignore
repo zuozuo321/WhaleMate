@@ -10,3 +10,13 @@ build/
 dist/
 *.spec
 *.zip
+
+# Offline pack and local audio output
+/Audio/
+/WhaleMate231/
+*.ckpt
+*.safetensors
+*.pth
+*.onnx
+*.wav
+*.mp3

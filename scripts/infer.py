@@ -48,6 +48,13 @@ os.environ.update(
 root = Path(d["root"])
 task = d["task"]
 out = Path(d["out"])
+# 嵌入式 Python 使用独立模块搜索路径，避免读取用户安装的包。
+if (root / "runtime/python311._pth").is_file():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    if task == "tts":
+        sys.path.insert(0, str(root / "gsv/overlay"))
+    os.environ["PATH"] = str(root / "bin") + os.pathsep + os.environ["PATH"]
+    os.environ["NUMBA_CACHE_DIR"] = str(Path.cwd() / "numba")
 if task == "asr":
     from faster_whisper import WhisperModel
 
@@ -75,6 +82,9 @@ elif task == "tts" and d.get("gsv_dir"):
     os.chdir(src)
     os.environ.update(TORCH_FORCE_WEIGHTS_ONLY_LOAD="1", version="v5turbo")
     sys.path[:0] = [str(base / "deps"), str(src), str(src / "GPT_SoVITS")]
+    if (root / "bin/ffmpeg.exe").is_file():
+        from tools import portable_runtime
+        portable_runtime.FFMPEG_EXE = root / "bin/ffmpeg.exe"
     import jieba
     import jieba.posseg
     sys.modules["jieba_fast"] = jieba
